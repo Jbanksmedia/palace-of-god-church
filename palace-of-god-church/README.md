@@ -1,9 +1,7 @@
-# Palace of God Bible Church — Website + Admin (Database-backed)
+# Palace of God Bible Church — Website + Admin
 
 Everything that used to live in the browser's localStorage (books, gallery
-photos, orders, live-stream status) — plus sermons and events — is now stored
-in a real PostgreSQL database on a Node.js/Express server. The server also
-serves the website itself, so it's one app to deploy.
+photos, orders, live-stream status) 
 
 ## 2. Get a free email-sending account (Resend)
 1. Sign up at [resend.com](https://resend.com) (free tier: 3,000 emails/month, 100/day).
