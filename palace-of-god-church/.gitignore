@@ -1,0 +1,8 @@
+node_modules/
+.env
+uploads/covers/*
+uploads/gallery/*
+uploads/books/*
+!uploads/covers/.gitkeep
+!uploads/gallery/.gitkeep
+!uploads/books/.gitkeep

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sermons | Palace of God Bible Church</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="index.html">Palace of God Bible Church</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="sermons.html" class="active">Sermons</a>
+    <a href="events.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="books.html">Books</a>
+    <a href="live.html">Live</a>
+    <a href="admin.html" class="nav-cta">Admin</a>
+  </div>
+</nav>
+
+<!-- CART BUTTON -->
+<button class="cart-btn" onclick="toggleCart()" id="cartBtn" style="display:none" data-always-show="false">
+  🛒
+  <span class="cart-count" id="cartCount">0</span>
+</button>
+<div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3>Your Cart</h3><button class="cart-close" onclick="toggleCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">₦0</span></div>
+    <button class="btn-checkout" onclick="showCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-player" id="modalPlayer"></div>
+    <div class="modal-info">
+      <h3 id="modalTitle"></h3>
+      <p id="modalMeta"></p>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box" style="background:#fff;max-width:500px">
+    <button class="modal-close" onclick="closeCheckout()" style="color:var(--muted)">✕</button>
+    <div style="padding:2.5rem" id="checkoutContent">
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;margin-bottom:0.25rem">Complete Purchase</h2>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:2rem">Secure checkout — your information is protected</p>
+      <div class="purchase-form">
+        <div class="form-row">
+          <input type="text" placeholder="First Name" id="co-fname">
+          <input type="text" placeholder="Last Name" id="co-lname">
+        </div>
+        <input type="email" placeholder="Email Address" id="co-email">
+        <input type="text" placeholder="Phone Number" id="co-phone">
+        <input type="text" placeholder="Card Number (e.g. 4111 1111 1111 1111)" id="co-card">
+        <div class="form-row">
+          <input type="text" placeholder="MM/YY" id="co-exp">
+          <input type="text" placeholder="CVV" id="co-cvv">
+        </div>
+        <div style="background:var(--gold-pale);padding:1rem;border-radius:6px;margin-bottom:1.25rem">
+          <div style="font-size:0.82rem;color:var(--muted)">Order Summary</div>
+          <div id="co-summary" style="margin-top:0.5rem;font-size:0.9rem;font-weight:600"></div>
+        </div>
+        <button class="btn-login" onclick="processPayment()">Pay Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE: SERMONS ═══════════════ -->
+<div class="page" id="page-videos">
+  <div class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="section-label">Sermon Archive</p>
+        <h2 class="section-title">Watch & Grow</h2>
+        <div class="divider"></div>
+        <p class="section-sub">Revisit powerful messages from Apostle Michael Akpor. Faith comes by hearing.</p>
+      </div>
+      <div class="videos-grid" id="videosGrid"></div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-brand">Palace of God Bible Church</div>
+    <p>Uti Street, opposite Lingop Filling Station, Effurun, Warri, Delta, Nigeria<br>
+    info@palaceofgodbiblechurch.org · +234 801 234 5678</p>
+    <p style="margin-top:1rem;font-size:0.72rem">© 2025 Palace of God Bible Church. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

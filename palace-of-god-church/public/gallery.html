@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | Palace of God Bible Church</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="index.html">Palace of God Bible Church</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="sermons.html">Sermons</a>
+    <a href="events.html">Events</a>
+    <a href="gallery.html" class="active">Gallery</a>
+    <a href="books.html">Books</a>
+    <a href="live.html">Live</a>
+    <a href="admin.html" class="nav-cta">Admin</a>
+  </div>
+</nav>
+
+<!-- CART BUTTON -->
+<button class="cart-btn" onclick="toggleCart()" id="cartBtn" style="display:none" data-always-show="false">
+  🛒
+  <span class="cart-count" id="cartCount">0</span>
+</button>
+<div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3>Your Cart</h3><button class="cart-close" onclick="toggleCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">₦0</span></div>
+    <button class="btn-checkout" onclick="showCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════ PAGE: GALLERY ═══════════════ -->
+<div class="page" id="page-gallery">
+  <div class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="section-label">Moments Captured</p>
+        <h2 class="section-title">Photo Gallery</h2>
+        <div class="divider"></div>
+        <p class="section-sub">Glimpses of worship, fellowship, and community life at The Palace of God Bible Church.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-brand">Palace of God Bible Church</div>
+    <p>Uti Street, opposite Lingop Filling Station, Effurun, Warri, Delta, Nigeria<br>
+    info@palaceofgodbiblechurch.org · +234 801 234 5678</p>
+    <p style="margin-top:1rem;font-size:0.72rem">© 2025 Palace of God Bible Church. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

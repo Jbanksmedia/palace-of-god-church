@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin | Palace of God Bible Church</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="index.html">Palace of God Bible Church</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="sermons.html">Sermons</a>
+    <a href="events.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="books.html">Books</a>
+    <a href="live.html">Live</a>
+    <a href="admin.html" class="nav-cta">Admin</a>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- BOOK FORM MODAL -->
+<div class="book-form-modal" id="bookFormModal">
+  <div class="book-form-box">
+    <h3 id="bookFormTitle">Add New Book</h3>
+    <input type="hidden" id="bf-cover-data">
+
+    <label>Cover Image</label>
+    <div class="book-cover-preview" id="bf-cover-preview">✦</div>
+    <input type="file" accept="image/*" onchange="handleBookCoverUpload(this)" style="margin-top:0.6rem">
+
+    <label>Book Title</label>
+    <input type="text" id="bf-title" placeholder="e.g. Covenant of Abundance">
+
+    <label>Author</label>
+    <input type="text" id="bf-author" placeholder="Apostle Michael Akpor">
+
+    <div class="form-row">
+      <div>
+        <label>Price (₦)</label>
+        <input type="number" id="bf-price" placeholder="3500">
+      </div>
+      <div>
+        <label>Pages</label>
+        <input type="number" id="bf-pages" placeholder="280">
+      </div>
+    </div>
+
+    <label>Short Description</label>
+    <textarea id="bf-desc" placeholder="A short blurb shown to customers..." style="min-height:60px"></textarea>
+
+    <label>Preview Content (shown in "Read Free")</label>
+    <textarea id="bf-content" placeholder="Paste the preview chapter text here. Separate paragraphs with a blank line."></textarea>
+
+    <label>Full Book File (sent to customers by email after purchase)</label>
+    <div class="book-file-row" id="bf-file-row">
+      <div class="file-current" id="bf-file-current" style="display:none"></div>
+      <input type="file" id="bf-bookfile" accept=".pdf,.epub,.mobi">
+      <div class="file-hint">PDF, EPUB, or MOBI · up to 60MB · this is the file customers receive, separate from the free preview above.</div>
+    </div>
+
+    <div class="book-form-actions">
+      <button class="btn-cancel" onclick="closeBookForm()">Cancel</button>
+      <button class="btn-save" onclick="saveBookForm()">Save Book</button>
+    </div>
+  </div>
+</div>
+
+<!-- SERMON FORM MODAL -->
+<div class="book-form-modal" id="sermonFormModal">
+  <div class="book-form-box">
+    <h3 id="sermonFormTitle">Add New Sermon</h3>
+
+    <label>YouTube Video URL or ID</label>
+    <input type="text" id="sf-youtube" placeholder="https://www.youtube.com/watch?v=... or just the video ID">
+
+    <label>Sermon Title</label>
+    <input type="text" id="sf-title" placeholder="e.g. The Power of Persistent Prayer">
+
+    <label>Speaker</label>
+    <input type="text" id="sf-speaker" placeholder="Apostle Michael Akpor">
+
+    <div class="form-row">
+      <div>
+        <label>Date</label>
+        <input type="text" id="sf-date" placeholder="e.g. Jun 15, 2025">
+      </div>
+      <div>
+        <label>Series</label>
+        <input type="text" id="sf-series" placeholder="e.g. Prayer Series">
+      </div>
+    </div>
+
+    <div class="book-form-actions">
+      <button class="btn-cancel" onclick="closeSermonForm()">Cancel</button>
+      <button class="btn-save" onclick="saveSermonForm()">Save Sermon</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE: ADMIN ═══════════════ -->
+<div class="page" id="page-admin">
+
+  <!-- LOGIN -->
+  <div id="adminLoginWrap" class="admin-login-wrap">
+    <div class="login-card">
+      <h2>Admin Access</h2>
+      <p>Sign in to manage your church portal</p>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="adminEmail" placeholder="enter username or email">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="adminPass" placeholder="••••••••">
+      </div>
+      <button class="btn-login" onclick="adminLogin()">Sign In</button>
+      <p class="login-hint">Use the admin email/password set in your server's .env file</p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="adminDashboard" style="display:none">
+    <div class="admin-layout">
+      <div class="admin-sidebar">
+        <div class="admin-sidebar-title">Dashboard</div>
+        <div class="admin-nav-item active" data-roles="super_admin" onclick="switchAdmin('overview')" id="aNav-overview"><span class="icon">📊</span> Overview</div>
+        <div class="admin-nav-item" data-roles="super_admin,publication" onclick="switchAdmin('purchases')" id="aNav-purchases"><span class="icon">🛍️</span> Purchases</div>
+        <div class="admin-nav-item" data-roles="super_admin,publication" onclick="switchAdmin('books')" id="aNav-books"><span class="icon">📚</span> Books</div>
+        <div class="admin-nav-item" data-roles="super_admin,media" onclick="switchAdmin('sermons')" id="aNav-sermons"><span class="icon">🎤</span> Sermons</div>
+        <div class="admin-nav-item" data-roles="super_admin,media" onclick="switchAdmin('gallery')" id="aNav-gallery"><span class="icon">🖼️</span> Gallery</div>
+        <div class="admin-nav-item" data-roles="super_admin,media" onclick="switchAdmin('stream')" id="aNav-stream"><span class="icon">📡</span> Live Stream</div>
+        <div class="admin-nav-item" data-roles="super_admin" onclick="switchAdmin('staff')" id="aNav-staff"><span class="icon">🔐</span> Staff Accounts</div>
+        <div class="admin-nav-item" style="margin-top:auto" onclick="adminLogout()"><span class="icon">🚪</span> Sign Out</div>
+      </div>
+      <div class="admin-main">
+        <div class="admin-topbar">
+          <h1 id="adminPanelTitle">Overview</h1>
+          <div class="admin-user"><div class="admin-avatar">AD</div><span>Admin</span></div>
+        </div>
+        <div class="admin-content">
+
+          <!-- OVERVIEW -->
+          <div class="admin-panel active" id="panel-overview">
+            <div class="kpi-grid">
+              <div class="kpi-card"><div class="kpi-label">Total Revenue</div><div class="kpi-value" id="kpiRevenue">₦0</div><div class="kpi-change up">▲ from completed orders</div></div>
+              <div class="kpi-card"><div class="kpi-label">Books Sold</div><div class="kpi-value" id="kpiSold">0</div><div class="kpi-change up">▲ completed orders</div></div>
+              <div class="kpi-card"><div class="kpi-label">Live Viewers</div><div class="kpi-value">1,842</div><div class="kpi-change up">▲ Last Sunday peak</div></div>
+              <div class="kpi-card"><div class="kpi-label">Pending Orders</div><div class="kpi-value" id="kpiPending">0</div><div class="kpi-change down">▼ awaiting payment</div></div>
+            </div>
+            <div class="admin-table-wrap">
+              <div class="admin-table-header"><h3>Recent Purchases</h3><span style="font-size:0.82rem;color:var(--muted)">Latest orders</span></div>
+              <table><thead><tr><th>Order ID</th><th>Customer</th><th>Book</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody id="recentOrders"></tbody></table>
+            </div>
+          </div>
+
+          <!-- PURCHASES -->
+          <div class="admin-panel" id="panel-purchases">
+            <div class="admin-table-wrap">
+              <div class="admin-table-header"><h3>All Purchase Records</h3>
+                <select style="border:1px solid #ddd;border-radius:4px;padding:0.4rem 0.75rem;font-size:0.82rem" id="filterStatus" onchange="filterOrders()">
+                  <option value="all">All Statuses</option>
+                  <option value="completed">Completed</option>
+                  <option value="pending">Pending</option>
+                  <option value="refunded">Refunded</option>
+                </select>
+              </div>
+              <table><thead><tr><th>Order ID</th><th>Customer</th><th>Email</th><th>Book</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody id="allOrders"></tbody></table>
+            </div>
+          </div>
+
+          <!-- BOOKS ADMIN -->
+          <div class="admin-panel" id="panel-books">
+            <div class="admin-table-wrap">
+              <div class="admin-table-header"><h3>Book Catalog</h3>
+                <button class="btn-primary" style="font-size:0.78rem;padding:0.5rem 1rem" onclick="openBookForm()">+ Add Book</button>
+              </div>
+              <table><thead><tr><th>Title</th><th>Price</th><th>Sold</th><th>Revenue</th><th>Actions</th></tr></thead>
+              <tbody id="booksAdmin"></tbody></table>
+            </div>
+          </div>
+
+          <!-- SERMONS ADMIN -->
+          <div class="admin-panel" id="panel-sermons">
+            <div class="admin-table-wrap">
+              <div class="admin-table-header"><h3>Sermon Archive</h3>
+                <button class="btn-primary" style="font-size:0.78rem;padding:0.5rem 1rem" onclick="openSermonForm()">+ Add Sermon</button>
+              </div>
+              <table><thead><tr><th>Title</th><th>Speaker</th><th>Date</th><th>Series</th><th>Actions</th></tr></thead>
+              <tbody id="sermonsAdmin"></tbody></table>
+            </div>
+          </div>
+
+          <!-- GALLERY ADMIN -->
+          <div class="admin-panel" id="panel-gallery">
+            <div class="admin-table-wrap" style="padding:1.5rem">
+              <div class="admin-table-header" style="padding:0 0 1rem"><h3>Upload Photos</h3></div>
+              <div class="upload-dropzone" id="galleryDropzone">
+                <div class="icon">📷</div>
+                <p>Drag & drop photos here, or <span class="link">browse files</span></p>
+                <p style="font-size:0.75rem;margin-top:0.4rem">JPG, PNG, or WEBP · multiple files supported</p>
+              </div>
+              <input type="file" id="galleryFileInput" accept="image/*" multiple style="display:none">
+
+              <div class="gallery-pending-wrap" id="galleryPendingWrap" style="display:none">
+                <h4>Preview — not uploaded yet</h4>
+                <div class="admin-gallery-grid" id="galleryPendingGrid"></div>
+                <div class="gallery-pending-actions">
+                  <button class="btn-primary" onclick="confirmGalleryUpload()">Upload These Photos</button>
+                  <button class="btn-cancel" onclick="cancelGalleryPending()">Cancel</button>
+                </div>
+              </div>
+
+              <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;margin-bottom:1rem">Current Gallery Photos</h3>
+              <div class="admin-gallery-grid" id="adminGalleryGrid"></div>
+            </div>
+          </div>
+
+          <!-- STREAM ADMIN -->
+          <div class="admin-panel" id="panel-stream">
+            <div class="admin-stream-container">
+              <div class="stream-control-card">
+                <h3>Stream Control</h3>
+                <div class="stream-status-indicator offline" id="adminStreamStatus"><span>●</span> <span id="adminStreamStatusText">Offline</span></div>
+                <div class="stream-form">
+                  <label>Stream Title</label>
+                  <input type="text" id="streamTitle" placeholder="e.g. Sunday Morning Service — June 22">
+                  <label>YouTube / RTMP Stream URL</label>
+                  <input type="text" id="streamUrl" placeholder="https://www.youtube.com/embed/live_stream?channel=YOUR_ID">
+                  <label>Stream Description</label>
+                  <textarea id="streamDesc" placeholder="Brief description of today's service..."></textarea>
+                  <div style="display:flex;gap:1rem">
+                    <button class="btn-go-live" onclick="goLive()">🔴 Go Live</button>
+                    <button class="btn-end-live" onclick="endLive()">⬛ End Stream</button>
+                  </div>
+                </div>
+              </div>
+              <div class="stream-control-card">
+                <h3>Stream Analytics</h3>
+                <div class="kpi-grid" style="margin-bottom:0">
+                  <div class="kpi-card" style="box-shadow:none;background:var(--gold-pale)"><div class="kpi-label">Peak Viewers</div><div class="kpi-value" style="font-size:1.8rem">2,104</div></div>
+                  <div class="kpi-card" style="box-shadow:none;background:var(--gold-pale)"><div class="kpi-label">Total Watch Time</div><div class="kpi-value" style="font-size:1.8rem">892h</div></div>
+                  <div class="kpi-card" style="box-shadow:none;background:var(--gold-pale)"><div class="kpi-label">Stream Sessions</div><div class="kpi-value" style="font-size:1.8rem">48</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAFF ACCOUNTS (super_admin only) -->
+          <div class="admin-panel" id="panel-staff">
+            <div class="admin-table-wrap" style="padding:1.5rem">
+              <div class="admin-table-header" style="padding:0 0 1rem"><h3>Add Staff Account</h3></div>
+              <div class="form-row">
+                <input type="email" id="staff-email" placeholder="staffmember@example.com">
+                <input type="password" id="staff-password" placeholder="Temporary password (min 6 chars)">
+              </div>
+              <select id="staff-role" style="border:1px solid #ddd;border-radius:4px;padding:0.6rem 0.75rem;font-size:0.85rem;width:100%;margin-top:0.75rem">
+                <option value="media">Media Team — Live Stream, Sermons, Gallery</option>
+                <option value="publication">Publication Dept — Purchases, Books</option>
+                <option value="super_admin">Super Admin — Full Access</option>
+              </select>
+              <button class="btn-primary" style="margin-top:1rem" onclick="addStaffUser()">+ Create Account</button>
+            </div>
+            <div class="admin-table-wrap" style="margin-top:1.5rem">
+              <div class="admin-table-header"><h3>Existing Staff</h3></div>
+              <table><thead><tr><th>Email</th><th>Role</th><th>Created</th><th>Actions</th></tr></thead>
+              <tbody id="staffTable"></tbody></table>
+            </div>
+          </div>
+
+        </div><!-- /admin-content -->
+      </div><!-- /admin-main -->
+    </div><!-- /admin-layout -->
+  </div>
+
+</div><!-- /page-admin -->
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

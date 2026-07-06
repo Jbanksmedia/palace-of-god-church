@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palace of God Bible Church</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="index.html">Palace of God Bible Church</a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="sermons.html">Sermons</a>
+    <a href="events.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="books.html">Books</a>
+    <a href="live.html">Live</a>
+    <a href="admin.html" class="nav-cta">Admin</a>
+  </div>
+</nav>
+
+<!-- CART BUTTON -->
+<button class="cart-btn" onclick="toggleCart()" id="cartBtn" style="display:none" data-always-show="false">
+  🛒
+  <span class="cart-count" id="cartCount">0</span>
+</button>
+
+<!-- CART OVERLAY -->
+<div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">₦0</span></div>
+    <button class="btn-checkout" onclick="showCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box" style="background:#fff;max-width:500px">
+    <button class="modal-close" onclick="closeCheckout()" style="color:var(--muted)">✕</button>
+    <div style="padding:2.5rem" id="checkoutContent">
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;margin-bottom:0.25rem">Complete Purchase</h2>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:2rem">Secure checkout — your information is protected</p>
+      <div class="purchase-form">
+        <div class="form-row">
+          <input type="text" placeholder="First Name" id="co-fname">
+          <input type="text" placeholder="Last Name" id="co-lname">
+        </div>
+        <input type="email" placeholder="Email Address" id="co-email">
+        <input type="text" placeholder="Phone Number" id="co-phone">
+        <input type="text" placeholder="Card Number (e.g. 4111 1111 1111 1111)" id="co-card">
+        <div class="form-row">
+          <input type="text" placeholder="MM/YY" id="co-exp">
+          <input type="text" placeholder="CVV" id="co-cvv">
+        </div>
+        <div style="background:var(--gold-pale);padding:1rem;border-radius:6px;margin-bottom:1.25rem">
+          <div style="font-size:0.82rem;color:var(--muted)">Order Summary</div>
+          <div id="co-summary" style="margin-top:0.5rem;font-size:0.9rem;font-weight:600"></div>
+        </div>
+        <button class="btn-login" onclick="processPayment()">Pay Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE: HOME ═══════════════ -->
+<div class="page" id="page-home">
+  <div class="hero">
+    <div class="live-badge"><span class="dot"></span> Join Us Sunday 7:00 AM</div>
+    <p class="hero-eyebrow">Palace of God Bible Church <br>Warri, Delta State, <br>Nigeria</p>
+    <h1>Amending Destinies<br><em>And Preparing People</em> For Rapture</h1>
+    <p>Every service is marked by the move of the Holy Spirit, prophetic insight, healing, and deliverance. </p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="live.html">Watch Live</a>
+      <a class="btn-outline" href="sermons.html">Past Sermons</a>
+    </div>
+  </div>
+  <div class="home-stats">
+    <div class="stat-item">
+      <div class="stat-num">200K+</div>
+      <div class="stat-label">Members</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">850+</div>
+      <div class="stat-label">Sermons</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">14</div>
+      <div class="stat-label">Years of Ministry</div>
+    </div>
+  </div>
+  <div class="section" style="background:#fff">
+    <div class="section-inner">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center" class="home-two-col">
+        <div>
+          <p class="section-label">Our Mission</p>
+          <h2 class="section-title">Amending Destinies, <em style="font-style:italic">And Preparing People</em> For Rapture</h2>
+          <div class="divider"></div>
+          <p class="section-sub">Palace of God Bible Church is a vibrant, multi-ethnic church, firmly built on the pillars of prayer, worship and the Word of God. Every service is marked by the move of the Holy Spirit, prophetic insight, healing, and deliverance. Central to our calling is the salvation of souls, which is why our message remains clear: “Run from Sin.” When this is embraced, our prophetic assurance follows—“Shame Shall Be Far”.
+          The ministry also pays attention to the foundation of believers, because in Psalm 11:3 the Bible says “If the foundation be destroyed, what can the righteous do?”
+          This statement implies that majority of believers are being plagued by their faulty foundations despite the fact that they are in Christ. In His mercy, God has entrusted this ministry with the mandate to bring total freedom to His people through fervent prayers, prophetic ministrations, deliverance, and healing miracles.
+          </p>
+          <a class="btn-primary" style="margin-top:2rem;display:inline-block;text-decoration:none" href="events.html">Upcoming Events →</a>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div style="background:var(--gold-pale);border-radius:8px;padding:2rem;text-align:center">
+            <div style="font-size:2rem;margin-bottom:0.5rem">📖</div>
+            <div style="font-weight:600;font-size:0.9rem">Deliverance Service</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem">Every Tuesday . 10 AM</div>
+          </div>
+          <div style="background:var(--charcoal);border-radius:8px;padding:2rem;text-align:center">
+            <div style="font-size:2rem;margin-bottom:0.5rem">🎵</div>
+            <div style="font-weight:600;font-size:0.9rem;color:#fff">Night of Testimonies</div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,0.4);margin-top:0.25rem">Every 2nd Friday</div>
+          </div>
+          <div style="background:var(--gold);border-radius:8px;padding:2rem;text-align:center">
+            <div style="font-size:2rem;margin-bottom:0.5rem">✦</div>
+            <div style="font-weight:600;font-size:0.9rem">Sunday Service</div>
+            <div style="font-size:0.78rem;color:rgba(26,18,9,0.6);margin-top:0.25rem">7 AM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-brand">Palace of God Bible Church</div>
+    <p>Uti Street, opposite Lingop Filling Station, Effurun, Warri, Delta, Nigeria<br>
+    info@palaceofgodbiblechurch.org · +234 801 234 5678</p>
+    <p style="margin-top:1rem;font-size:0.72rem">© 2025 Palace of God Bible Church. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

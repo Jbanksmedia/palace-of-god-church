@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Stream | Palace of God Bible Church</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="index.html">Palace of God Bible Church</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="sermons.html">Sermons</a>
+    <a href="events.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="books.html">Books</a>
+    <a href="live.html" class="active">Live</a>
+    <a href="admin.html" class="nav-cta">Admin</a>
+  </div>
+</nav>
+
+<!-- CART BUTTON -->
+<button class="cart-btn" onclick="toggleCart()" id="cartBtn" style="display:none" data-always-show="false">
+  🛒
+  <span class="cart-count" id="cartCount">0</span>
+</button>
+<div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3>Your Cart</h3><button class="cart-close" onclick="toggleCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">₦0</span></div>
+    <button class="btn-checkout" onclick="showCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════ PAGE: STREAM ═══════════════ -->
+<div class="page" id="page-stream">
+  <div class="stream-hero">
+    <h2>Live Service Stream</h2>
+    <p>Join thousands of believers worshipping together in real time</p>
+  </div>
+  <div class="stream-player-wrap">
+    <div class="stream-player" id="publicStreamPlayer">
+      <div class="stream-offline">
+        <div class="icon">📡</div>
+        <p>No service is currently live.<br>Join us Sunday at 7:00 AM. or Tuesday at 9:00 AM.</p>
+      </div>
+    </div>
+  </div>
+  <div class="stream-schedule">
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:1.25rem">Weekly Schedule</h3>
+    <div class="schedule-grid">
+      <div class="schedule-item"><div class="schedule-day">Sunday</div><div class="schedule-time">7:00 AM : 8:30 AM</div><div class="schedule-name">Bible School</div></div>
+      <div class="schedule-item"><div class="schedule-day">Sunday</div><div class="schedule-time">9:00 AM : 11:00 AM</div><div class="schedule-name">Main Service</div></div>
+      <div class="schedule-item"><div class="schedule-day">Tuesday</div><div class="schedule-time">09:00 AM</div><div class="schedule-name">Delivrance Service</div></div>
+      <div class="schedule-item"><div class="schedule-day">Friday</div><div class="schedule-time">10:00 PM</div><div class="schedule-name">Allnight Vigil</div></div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-brand">Palace of God Bible Church</div>
+    <p>Uti Street, opposite Lingop Filling Station, Effurun, Warri, Delta, Nigeria<br>
+    info@palaceofgodbiblechurch.org · +234 801 234 5678</p>
+    <p style="margin-top:1rem;font-size:0.72rem">© 2025 Palace of God Bible Church. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
